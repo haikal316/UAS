@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Toko Buku Online</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+      }
+      header {
+        background: #333;
+        color: #fff;
+        padding: 1rem;
+        text-align: center;
+      }
+      nav {
+        background: #444;
+        padding: 0.5rem;
+        text-align: center;
+      }
+      nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+      }
+      .main-section {
+        padding: 20px;
+        max-width: 1000px;
+        margin: auto;
+      }
+      .book-container {
+        display: flex;
+        gap: 20px;
+        justify-content: space-around;
+        flex-wrap: wrap;
+      }
+      .book-card {
+        border: 1px solid #ddd;
+        padding: 15px;
+        width: 250px;
+        text-align: center;
+        border-radius: 8px;
+      }
+      .book-card img {
+        max-width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .price {
+        font-weight: bold;
+        color: green;
+      }
+      footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+      }
+      button {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Toko Buku Online</h1>
+    </header>
+
+    <nav>
+      <a href="#">Beranda</a>
+      <a href="#">Kategori</a>
+      <a href="#">Tentang Kami</a>
+      <a href="#">Kontak</a>
+    </nav>
+
+    <section class="main-section">
+      <h2>Buku Terpopuler</h2>
+      <div class="book-container">
+        <div class="book-card">
+          <img src="di-tanah-lada.jpg" alt="Cover Buku" />
+          <h3>Di Tanah Lada</h3>
+          <p>Penulis: Ziggy Zezsyazeoviennazabrizkie</p>
+          <p class="price">Rp 120.000</p>
+          <button onclick="beliBuku(1)">Beli</button>
+        </div>
+        <div class="book-card">
+          <img src="let-them.jpg" alt="Cover Buku" />
+          <h3>The Let Them Theory</h3>
+          <p>Penulis: Mel Robbins</p>
+          <p class="price">Rp 85.000</p>
+          <button onclick="beliBuku(2)">Beli</button>
+        </div>
+        <div class="book-card">
+          <img src="how-to-win.jpg" alt="Cover Buku" />
+          <h3>How To Win Friends & Influence People</h3>
+          <p>Penulis: Dale Carnegie</p>
+          <p class="price">Rp 150.000</p>
+          <button onclick="beliBuku(3)">Beli</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2023 Toko Buku Online</p>
+    </footer>
+
+    <script>
+      // Data Katalog Buku
+      let katalogBuku = [
+        {
+          id: 1,
+          judul: "Di Tanah Lada",
+          penulis: "",
+          harga: 120000,
+          stok: 10,
+        },
+        {
+          id: 2,
+          judul: "Web Design Dasar",
+          penulis: "Budi",
+          harga: 85000,
+          stok: 5,
+        },
+        {
+          id: 3,
+          judul: "Mastering PHP",
+          penulis: "Cici",
+          harga: 150000,
+          stok: 8,
+        },
+        {
+          id: 4,
+          judul: "Algoritma Pemrograman",
+          penulis: "Andi",
+          harga: 95000,
+          stok: 12,
+        },
+        {
+          id: 5,
+          judul: "Basis Data Modern",
+          penulis: "Deni",
+          harga: 110000,
+          stok: 7,
+        },
+      ];
+
+      function cariBuku(kataKunci) {
+        return katalogBuku.filter(
+          (buku) =>
+            buku.judul.toLowerCase().includes(kataKunci.toLowerCase()) ||
+            buku.penulis.toLowerCase().includes(kataKunci.toLowerCase())
+        );
+      }
+
+      function hitungTotalHarga(bukuIds) {
+        return bukuIds.reduce((total, id) => {
+          const buku = katalogBuku.find((b) => b.id === id);
+          return total + (buku ? buku.harga : 0);
+        }, 0);
+      }
+
+      function updateStok(idBuku, jumlah) {
+        const buku = katalogBuku.find((b) => b.id === idBuku);
+        if (buku && buku.stok >= jumlah) {
+          buku.stok -= jumlah;
+          return true;
+        }
+        return false;
+      }
+
+      // Event Listener untuk tombol Beli
+      function beliBuku(id) {
+        const buku = katalogBuku.find((b) => b.id === id);
+        if (buku) {
+          if (updateStok(id, 1)) {
+            alert(
+              `Buku ditemukan:\n"${buku.judul}" oleh ${
+                buku.penulis
+              }, Harga: Rp ${buku.harga.toLocaleString()}, Stok Sisa: ${
+                buku.stok
+              }`
+            );
+          } else {
+            alert("Maaf, stok habis!");
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
